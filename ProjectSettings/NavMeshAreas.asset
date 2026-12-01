@@ -11,12 +11,12 @@ NavMeshProjectSettings:
     cost: 1
   - name: Jump
     cost: 2
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
+  - name: lava
+    cost: 20
+  - name: mud
+    cost: 9
+  - name: water
+    cost: 2
   - name: 
     cost: 1
   - name: 
@@ -95,7 +95,7 @@ NavMeshProjectSettings:
     agentHeight: 0.5
     agentSlope: 60
     agentClimb: 0.5
-    ledgeDropHeight: 0
+    ledgeDropHeight: 6
     maxJumpAcrossDistance: 0
     minRegionArea: 2
     manualCellSize: 0
