@@ -688,8 +688,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf220024e2a94cf4eaef0a534e6e40cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gizmo
-  gizmoColor: {r: 0, g: 0.8, b: 1, a: 0.5}
-  radius: 0.5
 --- !u!1 &990861960
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,8 +930,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf220024e2a94cf4eaef0a534e6e40cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gizmo
-  gizmoColor: {r: 0, g: 0.8, b: 1, a: 0.5}
-  radius: 0.5
 --- !u!1 &1650950183
 GameObject:
   m_ObjectHideFlags: 0
