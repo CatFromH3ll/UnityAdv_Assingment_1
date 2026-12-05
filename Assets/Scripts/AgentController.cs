@@ -23,6 +23,9 @@ public class AgentController : MonoBehaviour
     [SerializeField] private InputActionReference moveClickAction;
     [SerializeField] private LayerMask clickableLayers = ~0; 
     
+    [Header("Animation")]
+    [SerializeField]  private Animator animator;
+    
     private bool hasArrived = true;
 
     void OnEnable()
@@ -81,11 +84,15 @@ public class AgentController : MonoBehaviour
     {
         hasArrived = false;
         agent.SetDestination(destination);
+        animator.SetBool("Walking", true);
+        animator.SetBool("Idle", false);
     }
     
     private void OnReachedDestination()
     {
         hasArrived = true;
+        animator.SetBool("Walking", false);
+        animator.SetBool("Idle", true);
         if (destinationReachedText != null)
         {
             destinationReachedText.text = $"{agentDisplayName} has reached its destination!";
