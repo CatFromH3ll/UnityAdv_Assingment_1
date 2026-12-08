@@ -25,6 +25,9 @@ public class AgentController : MonoBehaviour
     
     [Header("Animation")]
     [SerializeField]  private Animator animator;
+    [SerializeField] private float accelSpeed = 2.0f;
+    private float previousSpeed;
+    
     
     private bool hasArrived = true;
 
@@ -53,10 +56,35 @@ public class AgentController : MonoBehaviour
 
     void Update()
     {
+        UpdateAnimation();
         if (!hasArrived && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             if (!agent.hasPath || agent.velocity.sqrMagnitude == 0f) { OnReachedDestination(); }
         }
+    }
+    
+    private void UpdateAnimation()
+    {
+        if (Time.deltaTime <= 0f) return;
+    
+        float speed = Mathf.Clamp01(
+            agent.velocity.magnitude / 
+            Mathf.Max(agent.speed, 0.01f)
+        );
+    
+        float acceleration =
+            (speed - previousSpeed) / Time.deltaTime;
+    
+        acceleration = Mathf.Clamp(
+            acceleration / accelSpeed, -1f, 1f
+        );
+    
+        animator.SetFloat("Speed", speed);
+    
+        animator.SetFloat("Acceleration", acceleration,
+                          0.1f, Time.deltaTime);
+    
+        previousSpeed = speed;
     }
 
     private void OnClickPerformed(InputAction.CallbackContext context)
@@ -84,15 +112,13 @@ public class AgentController : MonoBehaviour
     {
         hasArrived = false;
         agent.SetDestination(destination);
-        animator.SetBool("Walking", true);
-        animator.SetBool("Idle", false);
+        
     }
     
     private void OnReachedDestination()
     {
         hasArrived = true;
-        animator.SetBool("Walking", false);
-        animator.SetBool("Idle", true);
+        
         if (destinationReachedText != null)
         {
             destinationReachedText.text = $"{agentDisplayName} has reached its destination!";
